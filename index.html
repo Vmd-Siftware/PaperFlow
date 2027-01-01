@@ -42,7 +42,6 @@
 
   .tally-window { min-height: 100vh; display: flex; flex-direction: column; }
 
-  /* PC Title Bar */
   .win-titlebar {
     background: linear-gradient(90deg, #05444e 0%, #0b6b78 55%, #128392 100%);
     color: #fff; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center;
@@ -56,7 +55,6 @@
   .win-right { display: flex; align-items: center; gap: 8px; font-size: 11px; }
   .win-avatar { width: 28px; height: 28px; border-radius: 50%; background: #fff; color: var(--teal-dark); font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
-  /* PC Ribbon Bar */
   .ribbon-bar {
     background: linear-gradient(180deg, #107b89 0%, #0a5e69 100%);
     padding: 5px 12px; display: flex; justify-content: space-between; align-items: center;
@@ -65,9 +63,9 @@
   .ribbon-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .rib-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.24); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
   .rib-btn:hover, .rib-btn.active { background: #fff; color: var(--teal-dark); }
+  .rib-btn.locked-nav { opacity: 0.55; }
   .rib-pill { background: rgba(0,0,0,0.22); color: #e6f7fa; border: 1px solid rgba(255,255,255,0.24); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
 
-  /* Mobile Header & Bars (Hidden on PC) */
   .mob-header { display: none; background: rgba(255,255,255,0.88); backdrop-filter: blur(8px); padding: 8px 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 60; }
   .mob-brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
   .mob-logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #0b7b8a, #16a34a); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; }
@@ -79,6 +77,7 @@
   .mob-top-menu::-webkit-scrollbar { display: none; }
   .mtop-btn { flex-shrink: 0; background: #fff; border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .mtop-btn.active { background: #0f766e; color: #fff; border-color: #0f766e; }
+  .mtop-btn.locked-nav { opacity: 0.55; }
 
   .mobile-gw-pill-wrap { display: none; padding: 4px 12px 6px; }
   .mobile-gw-pill { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(90deg, #075965, #0f8191); color: #fff; padding: 7px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; box-shadow: 0 3px 8px rgba(6,78,89,0.2); }
@@ -86,7 +85,6 @@
   .mob-hero-title h1 { margin: 0; font-size: 19px; font-weight: 900; color: var(--teal-dark); }
   .mob-hero-title small { color: var(--muted); font-size: 11px; font-weight: 700; }
 
-  /* PC 3-Column Workspace */
   .workspace { flex: 1; display: grid; grid-template-columns: 186px minmax(0, 1fr) 218px; gap: 10px; padding: 10px; align-items: start; }
   .left-rail, .right-rail { display: flex; flex-direction: column; gap: 9px; position: sticky; top: 8px; }
   .center-stage { min-width: 0; }
@@ -168,7 +166,6 @@
   .mob-qa-tile.danger { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
   .panel-footer-meta { padding: 6px 12px; background: #f3f9fa; border-top: 1px solid #d5e8ed; display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 700; }
 
-  /* Mobile Dock Bar (Matches mobile.jpg bottom dock) */
   .mob-dock { display: none; position: sticky; bottom: 26px; z-index: 45; margin: 0 8px 6px; background: rgba(255,255,255,0.95); border: 1px solid var(--border); border-radius: 14px; padding: 5px; gap: 4px; justify-content: space-between; box-shadow: 0 6px 18px rgba(6,78,89,0.14); }
   .mob-dock button { flex: 1; border: none; background: transparent; border-radius: 10px; padding: 6px 4px; font-size: 10px; font-weight: 800; color: var(--text); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .mob-dock button.active { background: linear-gradient(180deg, #10b981, #0f766e); color: #fff; }
@@ -266,7 +263,6 @@
 </div>
 
 <div class="tally-window">
-  <!-- PC Title Bar -->
   <header class="win-titlebar no-print">
     <div class="win-brand" onclick="switchTab('dash')">
       <div class="win-logo">📎</div>
@@ -277,18 +273,17 @@
     </div>
     <div class="win-right">
       <span class="pill pill-teal" id="cloudStatusBadge">Cloud: Loading...</span>
-      <span id="winClock">30-12-2026</span>
+      <span id="winClock">01-01-2027</span>
       <div class="win-avatar" onclick="logoutOtp()" title="Logout">GS</div>
     </div>
   </header>
 
-  <!-- PC Ribbon Bar -->
   <div class="ribbon-bar no-print">
     <div class="ribbon-group"><span class="rib-pill" id="dayLimitInfo">Current Period: Active</span></div>
     <div class="ribbon-group">
       <button class="rib-btn" onclick="switchTab('masters')">Masters</button>
       <button class="rib-btn" data-tx-nav="1" onclick="switchTab('purchase')">Transactions</button>
-      <button class="rib-btn" onclick="switchTab('worker')">Utilities</button>
+      <button class="rib-btn" data-tx-nav="1" onclick="switchTab('worker')">Utilities</button>
       <button class="rib-btn active" onclick="switchTab('stock')">Display</button>
       <button class="rib-btn" onclick="pullFromCloud(true)">Change Company</button>
       <button class="rib-btn" onclick="logoutOtp()">Quit</button>
@@ -296,7 +291,6 @@
     </div>
   </div>
 
-  <!-- Mobile Header & Bars (Matches mobile.jpg) -->
   <header class="mob-header no-print">
     <div class="mob-brand" onclick="switchTab('dash')">
       <div class="mob-logo">📎</div>
@@ -307,7 +301,7 @@
     </div>
     <div class="mob-right">
       <button class="mob-help" onclick="switchTab('masters')">?</button>
-      <div id="mobClock">30-12-2026</div>
+      <div id="mobClock">01-01-2027</div>
       <div class="win-avatar" style="background:#0f766e;color:#fff;" onclick="logoutOtp()">GS</div>
     </div>
   </header>
@@ -318,7 +312,7 @@
   <div class="mob-top-menu no-print">
     <button class="mtop-btn" onclick="switchTab('masters')">Masters</button>
     <button class="mtop-btn" data-tx-nav="1" onclick="switchTab('purchase')">Transactions</button>
-    <button class="mtop-btn" onclick="switchTab('worker')">Utilities</button>
+    <button class="mtop-btn" data-tx-nav="1" onclick="switchTab('worker')">Utilities</button>
     <button class="mtop-btn active" onclick="switchTab('stock')">Display</button>
     <button class="mtop-btn" onclick="pullFromCloud(true)">Change Company</button>
     <button class="mtop-btn" onclick="logoutOtp()">Quit</button>
@@ -326,11 +320,10 @@
   <div class="mobile-gw-pill-wrap no-print"><div class="mobile-gw-pill">Gateway of PaperFlow</div></div>
   <div class="mob-hero-title no-print">
     <h1>Gateway of PaperFlow</h1>
-    <small id="mobHeroDate">30-12-2026</small>
+    <small id="mobHeroDate">01-01-2027</small>
   </div>
 
   <div class="workspace">
-    <!-- PC Left Rail -->
     <aside class="left-rail no-print">
       <div class="gateway-box">
         <div class="gateway-head">Gateway of PaperFlow</div>
@@ -340,7 +333,7 @@
           <button class="gw-btn" data-tab="sale" data-tx-nav="1" onclick="switchTab('sale')">Sale <kbd>Alt+3</kbd></button>
           <button class="gw-btn" data-tab="stock" onclick="switchTab('stock')">Stock <kbd>Alt+4</kbd></button>
           <button class="gw-btn" data-tab="ledger" onclick="switchTab('ledger')">Ledger <kbd>Alt+5</kbd></button>
-          <button class="gw-btn" data-tab="worker" onclick="switchTab('worker')">Workers <kbd>Alt+6</kbd></button>
+          <button class="gw-btn" data-tab="worker" data-tx-nav="1" onclick="switchTab('worker')">Workers <kbd>Alt+6</kbd></button>
           <button class="gw-btn" data-tab="voucher" onclick="switchTab('voucher')">Reports / Vch <kbd>Alt+7</kbd></button>
           <button class="gw-btn" data-tab="masters" onclick="switchTab('masters')">Settings / Masters <kbd>Alt+8</kbd></button>
         </div>
@@ -361,10 +354,9 @@
       </div>
     </aside>
 
-    <!-- Center Main Stage -->
     <main class="center-stage">
       <div class="lock-banner no-print" id="licenseBanner">
-        <span id="licenseBannerText">Day limit reached! Purchase & Sale disabled. Call Software Provider.</span>
+        <span id="licenseBannerText">Call Software Provider — Day limit reached!</span>
         <button class="btn btn-outline btn-sm" onclick="switchTab('masters')">Day Limit Settings</button>
       </div>
 
@@ -388,7 +380,7 @@
 
         <div class="grid-2">
           <div class="panel-box">
-            <div class="panel-bar"><h3>Pending Raw Material on Workers</h3><button class="btn btn-outline btn-sm" onclick="switchTab('worker')">Manage →</button></div>
+            <div class="panel-bar"><h3>Pending Raw Material on Workers</h3><button class="btn btn-outline btn-sm" data-tx-lock="1" onclick="guardedAction(() => switchTab('worker'))">Manage →</button></div>
             <div class="table-wrap"><table class="data-table"><thead><tr><th>Worker</th><th>Paper</th><th>GSM / SIZE</th><th>Weight</th><th class="num">Bal Qty</th></tr></thead><tbody id="dashWorkerBody"></tbody></table></div>
           </div>
           <div class="panel-box">
@@ -533,16 +525,16 @@
             <div class="card-header"><h3 class="card-title">1. Issue Raw Material</h3></div>
             <div class="grid-2"><div class="fg"><label>Issue Date</label><input type="date" id="issDate" data-form="iss" data-order="1"></div><div class="fg"><label><span>Worker</span><span class="mini-keys"><button type="button" class="btn-f2" onclick="openPartyModal('new','issWorker')">F2</button><button type="button" class="btn-f3" onclick="openPartyModal('edit','issWorker')">F3</button><button type="button" class="btn-del" onclick="deleteSelectedParty('issWorker')">Del</button></span></label><select id="issWorker" data-form="iss" data-order="2" data-party-role="Worker" data-jump-picker="issItemSearch"></select></div></div>
             <div style="margin-top:8px;"><label style="font-size:11.5px;font-weight:700;color:var(--teal-dark);">Raw Paper (0 Stock Hidden)</label><div class="item-search-row" style="margin-top:4px;"><input type="text" id="issItemSearch" class="item-search-input" oninput="onItemSearchInput('iss', this.value)" onfocus="openCascade('iss', 1, this.value, false)"><div id="issPickerTrigger" tabindex="0" class="picker-trigger vb-focusable" onclick="openCascade('iss', 1, document.getElementById('issItemSearch').value, true)"><span id="issSelectedLabel">-- Select Raw Paper --</span></div></div><div id="issCascadeContainer"></div></div>
-            <div class="grid-2" style="margin-top:8px;align-items:end;"><div class="fg"><label>Issue Qty</label><input type="number" id="issQty" data-form="iss" data-order="3" data-submit-fn="saveWorkerIssue" step="any"></div><button type="button" class="btn btn-coral" onclick="saveWorkerIssue()">Issue Raw Material</button></div>
+            <div class="grid-2" style="margin-top:8px;align-items:end;"><div class="fg"><label>Issue Qty</label><input type="number" id="issQty" data-form="iss" data-order="3" data-submit-fn="saveWorkerIssue" step="any"></div><button type="button" class="btn btn-coral" data-tx-lock="1" onclick="guardedAction(() => saveWorkerIssue())">Issue Raw Material</button></div>
           </div>
           <div class="card">
             <div class="card-header"><h3 class="card-title">2. Receive Finished Product</h3></div>
             <div class="grid-2"><div class="fg"><label>Receive Date</label><input type="date" id="recDate" data-form="rec" data-order="1"></div><div class="fg"><label>Worker</label><select id="recWorker" data-form="rec" data-order="2" onchange="resetRecSelection()" data-jump-picker="recItemSearch"></select></div></div>
             <div style="margin-top:8px;"><label style="font-size:11.5px;font-weight:700;color:var(--teal-dark);">Issued Item</label><div class="item-search-row" style="margin-top:4px;"><input type="text" id="recItemSearch" class="item-search-input" oninput="onItemSearchInput('rec', this.value)" onfocus="openCascade('rec', 1, this.value, false)"><div id="recPickerTrigger" tabindex="0" class="picker-trigger vb-focusable" onclick="openCascade('rec', 1, document.getElementById('recItemSearch').value, true)"><span id="recSelectedLabel">-- Select Issued Item --</span></div></div><div id="recCascadeContainer"></div></div>
-            <div class="grid-3" style="margin-top:8px;align-items:end;"><div class="fg"><label>Finished Qty</label><input type="number" id="recQty" data-form="rec" data-order="3" step="any"></div><div class="fg"><label>Raw Used</label><input type="number" id="recRawUsed" data-form="rec" data-order="4" data-submit-fn="saveWorkerReceive" step="any"></div><button type="button" class="btn btn-primary" onclick="saveWorkerReceive()">Receive</button></div>
+            <div class="grid-3" style="margin-top:8px;align-items:end;"><div class="fg"><label>Finished Qty</label><input type="number" id="recQty" data-form="rec" data-order="3" step="any"></div><div class="fg"><label>Raw Used</label><input type="number" id="recRawUsed" data-form="rec" data-order="4" data-submit-fn="saveWorkerReceive" step="any"></div><button type="button" class="btn btn-primary" data-tx-lock="1" onclick="guardedAction(() => saveWorkerReceive())">Receive</button></div>
           </div>
         </div>
-        <div class="card"><div class="card-header"><h3 class="card-title">Manual Worker Balance Feeding</h3></div><div class="grid-4" style="align-items:end;"><div class="fg"><label>Worker</label><select id="manWorker" data-form="manbal" data-order="1"></select></div><div class="fg"><label>Paper Item</label><select id="manItem" data-form="manbal" data-order="2"></select></div><div class="fg"><label>Manual Balance Qty *</label><input type="number" id="manBalQty" data-form="manbal" data-order="3" data-submit-fn="saveManualWorkerBalance" step="any"></div><button type="button" class="btn btn-primary" onclick="saveManualWorkerBalance()">Save Manual Balance</button></div></div>
+        <div class="card"><div class="card-header"><h3 class="card-title">Manual Worker Balance Feeding</h3></div><div class="grid-4" style="align-items:end;"><div class="fg"><label>Worker</label><select id="manWorker" data-form="manbal" data-order="1"></select></div><div class="fg"><label>Paper Item</label><select id="manItem" data-form="manbal" data-order="2"></select></div><div class="fg"><label>Manual Balance Qty *</label><input type="number" id="manBalQty" data-form="manbal" data-order="3" data-submit-fn="saveManualWorkerBalance" step="any"></div><button type="button" class="btn btn-primary" data-tx-lock="1" onclick="guardedAction(() => saveManualWorkerBalance())">Save Manual Balance</button></div></div>
         <div class="card" id="workerRegisterCard"><div class="card-header"><h3 class="card-title">3. Balance on Worker</h3></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Worker</th><th>Paper</th><th>GSM</th><th>Size</th><th>Weight</th><th class="num">Issued</th><th class="num">Used</th><th class="num">Balance</th><th>Feed</th></tr></thead><tbody id="workerBalanceBody"></tbody></table></div></div>
       </div>
 
@@ -573,8 +565,8 @@
             <div class="fg"><label>Address</label><input type="text" id="firmAddress" placeholder="Address"></div>
             <div class="fg"><label>Mobile Number</label><input type="tel" id="firmMobile" maxlength="15" placeholder="98XXXXXXXX"></div>
             <div class="fg"><label>Start Date</label><input type="date" id="licStartDate"></div>
-            <div class="fg"><label>Software Day Limit (Days)</label><input type="number" id="licDayLimit" min="1" value="365"></div>
-            <div class="fg" style="grid-column:span 2;"><label>Provider Lock Message</label><input type="text" id="licProviderMsg" placeholder="Call Software Provider"></div>
+            <div class="fg"><label>Software Day Limit (Days)</label><input type="number" id="licDayLimit" min="1" value="20"></div>
+            <div class="fg" style="grid-column:span 2;"><label>Provider Message</label><input type="text" id="licProviderMsg" placeholder="Day limit reached! Call Software Provider."></div>
             <button type="button" class="btn btn-primary" onclick="saveFirmAndLicense()">Save Firm & Limit</button>
           </div>
         </div>
@@ -589,7 +581,6 @@
       </div>
     </main>
 
-    <!-- PC Right Rail -->
     <aside class="right-rail no-print">
       <div class="panel-box">
         <div class="panel-bar"><h3>Current Details</h3></div>
@@ -620,14 +611,13 @@
     </aside>
   </div>
 
-  <!-- Mobile Bottom Dock -->
   <nav class="mob-dock no-print">
     <button class="active" data-dtab="dash" onclick="switchTab('dash')">▦<span>Dashboard</span></button>
     <button data-dtab="purchase" data-tx-nav="1" onclick="switchTab('purchase')">🛒<span>Purchase</span></button>
     <button data-dtab="sale" data-tx-nav="1" onclick="switchTab('sale')">🏷<span>Sale</span></button>
     <button data-dtab="stock" onclick="switchTab('stock')">📦<span>Stock</span></button>
     <button data-dtab="ledger" onclick="switchTab('ledger')">📒<span>Ledger</span></button>
-    <button data-dtab="worker" onclick="switchTab('worker')">👷<span>Workers</span></button>
+    <button data-dtab="worker" data-tx-nav="1" onclick="switchTab('worker')">👷<span>Workers</span></button>
   </nav>
 
   <footer class="status-footer no-print">
@@ -669,7 +659,7 @@
 </div>
 
 <script>
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbxZFv9wmQ8smaMnS17F0bL_mWPMSY0HnO9_vM4rvQDvqGGDml0OnKNAdjm0kNViKqdrlg/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbzwqIinhWmBoGwlfigQTGMAw__HngzBFXpgbNOkoh9G3lbBc007B_XA3eycSL7nFxUQDg/exec';
 const STORAGE_KEY = 'vmd_paperflow_db_cache_v1';
 const SESSION_KEY = 'vmd_paperflow_session_v1';
 const todayISO = () => new Date().toISOString().split('T')[0];
@@ -679,7 +669,7 @@ const fmtNum = (n, dec = 2) => Number(n || 0).toLocaleString('en-IN', { minimumF
 function emptyDb() {
   return {
     firm: { name: '', address: '', mobile: '' },
-    license: { startDate: todayISO(), dayLimit: 365, providerMsg: 'Day limit reached! Call Software Provider.' },
+    license: { startDate: todayISO(), dayLimit: 20, providerMsg: 'Day limit reached! Call Software Provider.' },
     units: ['Reems', 'Kg', 'Sheets'], modes: ['Credit', 'Cash', 'Bank'],
     parties: [], items: [], purchases: [], sales: [],
     workerIssues: [], workerReceives: [], manualWorkerBalances: {}, vouchers: []
@@ -711,33 +701,57 @@ async function syncToCloud(showAlert = false) {
   } catch (e) { setCloudBadge('Cloud: Offline', 'pill-coral'); if (showAlert) alert('Cloud save failed.'); }
 }
 
+function applyCloudPayload(raw, showAlert = false) {
+  const payload = raw && raw.data ? raw.data : raw;
+  if (payload && typeof payload === 'object' && !raw.error) {
+    db = {
+      ...emptyDb(), ...payload,
+      firm: (payload.firm && typeof payload.firm === 'object') ? payload.firm : emptyDb().firm,
+      license: (payload.license && typeof payload.license === 'object') ? payload.license : emptyDb().license,
+      units: Array.isArray(payload.units) && payload.units.length ? payload.units : ['Reems', 'Kg', 'Sheets'],
+      modes: Array.isArray(payload.modes) && payload.modes.length ? payload.modes : ['Credit', 'Cash', 'Bank'],
+      parties: Array.isArray(payload.parties) ? payload.parties.map(p => ({ ...p, active: p.active !== false })) : [],
+      items: Array.isArray(payload.items) ? payload.items : [],
+      purchases: Array.isArray(payload.purchases) ? payload.purchases : [],
+      sales: Array.isArray(payload.sales) ? payload.sales : [],
+      workerIssues: Array.isArray(payload.workerIssues) ? payload.workerIssues : [],
+      workerReceives: Array.isArray(payload.workerReceives) ? payload.workerReceives : [],
+      manualWorkerBalances: (payload.manualWorkerBalances && typeof payload.manualWorkerBalances === 'object') ? payload.manualWorkerBalances : {},
+      vouchers: Array.isArray(payload.vouchers) ? payload.vouchers : []
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    refreshAllViews(); setCloudBadge('Cloud: Synced', 'pill-green');
+    if (showAlert) alert('Database se latest records load ho gaye!');
+  } else {
+    setCloudBadge('Cloud: Empty', 'pill-gray');
+  }
+}
+
+function pullFromCloudJsonp(showAlert = false) {
+  const cbName = 'pf_cb_' + Date.now();
+  const script = document.createElement('script');
+  const timer = setTimeout(() => {
+    cleanup();
+    setCloudBadge('Cloud: Disconnected', 'pill-coral');
+    if (showAlert) alert('Database se data load nahi ho saka (Access/Network check karein).');
+  }, 8000);
+  function cleanup() { clearTimeout(timer); delete window[cbName]; script.remove(); }
+  window[cbName] = function (raw) { cleanup(); applyCloudPayload(raw, showAlert); };
+  script.src = `${GAS_URL}?action=load&callback=${cbName}&t=${Date.now()}`;
+  script.onerror = () => { cleanup(); setCloudBadge('Cloud: Disconnected', 'pill-coral'); if (showAlert) alert('Database se data load nahi ho saka.'); };
+  document.body.appendChild(script);
+}
+
 async function pullFromCloud(showAlert = false) {
   setCloudBadge('Cloud: Loading...', 'pill-teal');
   try {
-    const res = await fetch(`${GAS_URL}?action=load&t=${Date.now()}`);
+    const res = await fetch(`${GAS_URL}?action=load&t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const raw = await res.json();
-    const payload = raw && raw.data ? raw.data : raw;
-    if (payload && typeof payload === 'object') {
-      db = {
-        ...emptyDb(), ...payload,
-        firm: (payload.firm && typeof payload.firm === 'object') ? payload.firm : emptyDb().firm,
-        license: (payload.license && typeof payload.license === 'object') ? payload.license : emptyDb().license,
-        units: Array.isArray(payload.units) && payload.units.length ? payload.units : ['Reems', 'Kg', 'Sheets'],
-        modes: Array.isArray(payload.modes) && payload.modes.length ? payload.modes : ['Credit', 'Cash', 'Bank'],
-        parties: Array.isArray(payload.parties) ? payload.parties.map(p => ({ ...p, active: p.active !== false })) : [],
-        items: Array.isArray(payload.items) ? payload.items : [],
-        purchases: Array.isArray(payload.purchases) ? payload.purchases : [],
-        sales: Array.isArray(payload.sales) ? payload.sales : [],
-        workerIssues: Array.isArray(payload.workerIssues) ? payload.workerIssues : [],
-        workerReceives: Array.isArray(payload.workerReceives) ? payload.workerReceives : [],
-        manualWorkerBalances: (payload.manualWorkerBalances && typeof payload.manualWorkerBalances === 'object') ? payload.manualWorkerBalances : {},
-        vouchers: Array.isArray(payload.vouchers) ? payload.vouchers : []
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-      refreshAllViews(); setCloudBadge('Cloud: Synced', 'pill-green');
-      if (showAlert) alert('Database se latest records load ho gaye!');
-    } else { db = emptyDb(); localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); refreshAllViews(); setCloudBadge('Cloud: Empty', 'pill-gray'); }
-  } catch (e) { setCloudBadge('Cloud: Disconnected', 'pill-coral'); if (showAlert) alert('Database se data load nahi ho saka.'); }
+    applyCloudPayload(raw, showAlert);
+  } catch (e) {
+    pullFromCloudJsonp(showAlert);
+  }
 }
 
 let generatedOtp = '';
@@ -747,15 +761,22 @@ function quickDemoLogin() { completeLogin(document.getElementById('loginMobile')
 function completeLogin(mob) { localStorage.setItem(SESSION_KEY, JSON.stringify({ mobile: mob, loggedAt: Date.now() })); document.getElementById('loginScreen').style.display = 'none'; document.getElementById('pcSubText').textContent = `+91 ${mob} • Gateway of PaperFlow`; pullFromCloud(false); setTimeout(() => { const dEl = document.getElementById('purDate'); if (dEl) dEl.focus(); }, 50); }
 function logoutOtp() { localStorage.removeItem(SESSION_KEY); generatedOtp = ''; document.getElementById('loginOtpInput').value = ''; document.getElementById('demoOtpDisplay').style.display = 'none'; document.getElementById('loginScreen').style.display = 'flex'; document.getElementById('loginMobile').focus(); }
 
-function getLicenseStatus() { const startStr = (db.license && db.license.startDate) || todayISO(), limitDays = Math.max(1, Number((db.license && db.license.dayLimit) || 365)); const remainingDays = limitDays - Math.floor((new Date(todayISO() + 'T00:00:00') - new Date(startStr + 'T00:00:00')) / 86400000); return { expired: remainingDays <= 0, remainingDays, limitDays }; }
-function showProviderLockMessage() { alert(`LOCKED: ${(db.license && db.license.providerMsg) || 'Day limit reached! Call Software Provider.'}`); }
+function getLicenseStatus() {
+  const startStr = (db.license && db.license.startDate) || todayISO(), limitDays = Math.max(1, Number((db.license && db.license.dayLimit) || 20));
+  const remainingDays = limitDays - Math.floor((new Date(todayISO() + 'T00:00:00') - new Date(startStr + 'T00:00:00')) / 86400000);
+  return { expired: remainingDays <= 0, remainingDays, limitDays };
+}
+function showProviderLockMessage() {
+  const rawMsg = (db.license && db.license.providerMsg) || 'Day limit reached! Call Software Provider.';
+  alert(/call software provider/i.test(rawMsg) ? rawMsg : `Call Software Provider — ${rawMsg}`);
+}
 function guardedAction(fn) { if (getLicenseStatus().expired) { showProviderLockMessage(); return; } fn(); }
 function applyLicenseLocks() {
   const st = getLicenseStatus(), infoEl = document.getElementById('dayLimitInfo'), mobPill = document.getElementById('mobPeriodPill'), bannerEl = document.getElementById('licenseBanner'), bannerText = document.getElementById('licenseBannerText'), pillEl = document.getElementById('licenseStatusPill');
   if (st.expired) {
-    if (infoEl) infoEl.textContent = `Day Limit Expired (${st.limitDays}d)`;
+    if (infoEl) infoEl.textContent = `Day Limit Expired (${st.limitDays}d) • Call Software Provider`;
     if (mobPill) mobPill.textContent = `📅 Expired (${st.limitDays}d)`;
-    if (bannerText) bannerText.textContent = (db.license && db.license.providerMsg) || 'Day limit expired! Call Software Provider.';
+    if (bannerText) bannerText.textContent = 'Call Software Provider — Day limit reached!';
     if (bannerEl) bannerEl.style.display = 'flex';
     if (pillEl) { pillEl.textContent = 'Expired'; pillEl.className = 'pill pill-coral'; }
   } else {
@@ -765,11 +786,16 @@ function applyLicenseLocks() {
     if (pillEl) { pillEl.textContent = `Active (${st.remainingDays}d left)`; pillEl.className = 'pill pill-green'; }
   }
   document.querySelectorAll('[data-tx-lock="1"]').forEach(btn => { btn.disabled = st.expired; btn.classList.toggle('locked-btn', st.expired); });
-  document.querySelectorAll('[data-tx-nav="1"]').forEach(el => el.classList.toggle('locked-nav', st.expired));
+  document.querySelectorAll('[data-tx-nav="1"]').forEach(el => { el.classList.toggle('locked-nav', st.expired); el.setAttribute('aria-disabled', st.expired ? 'true' : 'false'); });
 }
+document.addEventListener('click', function (e) {
+  const lockedBtn = e.target.closest('button[data-tx-lock="1"]:disabled');
+  if (lockedBtn) { e.preventDefault(); e.stopPropagation(); showProviderLockMessage(); }
+}, true);
+
 function saveFirmAndLicense() {
   db.firm = { name: (document.getElementById('firmName').value || '').trim(), address: (document.getElementById('firmAddress').value || '').trim(), mobile: (document.getElementById('firmMobile').value || '').trim() };
-  db.license = { startDate: document.getElementById('licStartDate').value || todayISO(), dayLimit: Math.max(1, Number(document.getElementById('licDayLimit').value || 365)), providerMsg: (document.getElementById('licProviderMsg').value || '').trim() || 'Day limit reached! Call Software Provider.' };
+  db.license = { startDate: document.getElementById('licStartDate').value || todayISO(), dayLimit: Math.max(1, Number(document.getElementById('licDayLimit').value || 20)), providerMsg: (document.getElementById('licProviderMsg').value || '').trim() || 'Day limit reached! Call Software Provider.' };
   saveDB(true); refreshAllViews(); alert('Firm Detail & Software Day Limit saved!');
 }
 
@@ -821,7 +847,7 @@ function getWorkerBalances() {
 function focusTabDate(tab) { const dateId = TAB_DATE_FOCUS[tab]; if (!dateId) return; setTimeout(() => { const el = document.getElementById(dateId); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); } }, 30); }
 
 function switchTab(tab) {
-  if ((tab === 'purchase' || tab === 'sale') && getLicenseStatus().expired) { showProviderLockMessage(); return; }
+  if ((tab === 'purchase' || tab === 'sale' || tab === 'worker') && getLicenseStatus().expired) { showProviderLockMessage(); return; }
   activeTab = tab;
   const labels = { dash: 'Dashboard', purchase: 'Purchase', sale: 'Sale', stock: 'Stock', ledger: 'Ledger', worker: 'Workers', voucher: 'Reports / Vch', masters: 'Settings / Masters' };
   document.getElementById('footTabName').textContent = labels[tab] || 'Dashboard';
@@ -936,7 +962,7 @@ function refreshAllViews() {
     document.getElementById('firmAddress').value = f.address || '';
     document.getElementById('firmMobile').value = f.mobile || '';
     document.getElementById('licStartDate').value = db.license.startDate || todayISO();
-    document.getElementById('licDayLimit').value = db.license.dayLimit || 365;
+    document.getElementById('licDayLimit').value = db.license.dayLimit || 20;
     document.getElementById('licProviderMsg').value = db.license.providerMsg || '';
   }
   document.querySelectorAll('.company-meta').forEach(box => { const b = box.querySelector('b'); if (b) b.textContent = f.name || 'PaperFlow - Paper Trading'; });
