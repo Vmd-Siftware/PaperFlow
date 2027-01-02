@@ -618,7 +618,7 @@
             <div class="fg"><label>Firm / Party Name *</label><input type="text" id="firmName" placeholder="Firm Name"></div>
             <div class="fg"><label>Address</label><input type="text" id="firmAddress" placeholder="Address"></div>
             <div class="fg"><label>Mobile Number</label><input type="tel" id="firmMobile" maxlength="15" placeholder="98XXXXXXXX"></div>
-            <div class="fg"><label>Start Date</label><input type="date" id="licStartDate"></div>
+            <div class="fg"><label>Start Date</label><input type="date" id="licStartDate" disabled></div>
             <div class="fg"><label>Software Day Limit (Days)</label><input type="number" id="licDayLimit" min="1" value="15" disabled></div>
             <div class="fg" style="grid-column:span 2;"><label>Provider Message</label><input type="text" id="licProviderMsg" placeholder="Day limit reached! Call Software Provider." disabled></div>
             <button type="button" class="btn btn-primary" onclick="saveFirmAndLicense()">Save Firm & Limit</button>
@@ -852,11 +852,11 @@ document.addEventListener('click', function (e) { const lockedBtn = e.target.clo
 function saveFirmAndLicense() {
   db.firm = { name: (document.getElementById('firmName').value || '').trim(), address: (document.getElementById('firmAddress').value || '').trim(), mobile: (document.getElementById('firmMobile').value || '').trim() };
   db.license = {
-    startDate: document.getElementById('licStartDate').value || (db.license && db.license.startDate) || todayISO(),
+    startDate: (db.license && db.license.startDate) || todayISO(),
     dayLimit: Math.max(1, Number((db.license && db.license.dayLimit) || 15)),
     providerMsg: (db.license && db.license.providerMsg) || 'Day limit reached! Call Software Provider.'
   };
-  saveDB(true); refreshAllViews(); alert('Firm Detail & Software Day Limit saved!');
+  saveDB(true); refreshAllViews(); alert('Firm Detail saved! (License fields are locked and synced from Google Sheet)');
 }
 
 const drafts = { pur: [], sale: [] }, selectedVariants = { pur: null, sale: null, iss: null, rec: null };
@@ -1072,9 +1072,10 @@ function refreshAllViews() {
     document.getElementById('firmName').value = f.name || '';
     document.getElementById('firmAddress').value = f.address || '';
     document.getElementById('firmMobile').value = f.mobile || '';
-    document.getElementById('licStartDate').value = db.license.startDate || todayISO();
+    const licStartEl = document.getElementById('licStartDate');
     const licDayEl = document.getElementById('licDayLimit');
     const licMsgEl = document.getElementById('licProviderMsg');
+    if (licStartEl) { licStartEl.value = db.license.startDate || todayISO(); licStartEl.disabled = true; }
     if (licDayEl) { licDayEl.value = db.license.dayLimit || 15; licDayEl.disabled = true; }
     if (licMsgEl) { licMsgEl.value = db.license.providerMsg || 'Day limit reached! Call Software Provider.'; licMsgEl.disabled = true; }
   }
