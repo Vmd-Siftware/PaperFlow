@@ -33,6 +33,12 @@
     color: #000 !important;
   }
 
+  input:disabled, select:disabled, textarea:disabled {
+    background: #f1f5f9 !important;
+    color: #64748b !important;
+    cursor: not-allowed;
+  }
+
   .login-screen {
     position: fixed; inset: 0; background: linear-gradient(135deg, #043b44, #0c7482); z-index: 2000;
     display: flex; align-items: center; justify-content: center; padding: 16px;
@@ -212,6 +218,26 @@
   .modal-backdrop.open { display: flex; }
   .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 500px; padding: 16px; box-shadow: 0 14px 30px rgba(0,0,0,0.25); }
 
+  /* Quarter A4 / A6 (105mm x 148mm) Print Format */
+  #quarterPrintModal .modal { max-width: 460px; max-height: 92vh; overflow: auto; }
+  .q-a4-sheet { width: 100%; max-width: 105mm; min-height: 138mm; margin: 0 auto; background: #fff; border: 1.5px solid #064e59; border-radius: 6px; padding: 7px 8px; color: #0f172a; font-size: 10px; overflow: hidden; }
+  .q-a4-top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #064e59; padding-bottom: 5px; gap: 6px; }
+  .q-a4-top > div:first-child { min-width: 0; flex: 1; }
+  .q-a4-firm { font-size: 12px; font-weight: 900; color: #064e59; line-height: 1.15; }
+  .q-a4-sub { font-size: 8.5px; color: #475569; line-height: 1.25; word-break: break-word; }
+  .q-a4-badge { background: #e2f3f6; color: #064e59; border: 1px solid #0c7482; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 800; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+  .q-a4-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 9px; margin: 5px 0; gap: 6px; flex-wrap: wrap; }
+  .q-a4-meta > div { min-width: 0; }
+  .q-a4-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 8.8px; margin-top: 4px; }
+  .q-a4-tbl th, .q-a4-tbl td { border: 1px solid #cbd5e1; padding: 3px 4px; word-wrap: break-word; overflow-wrap: anywhere; }
+  .q-a4-tbl th { background: #eef6f8; color: #064e59; text-align: left; }
+  .q-a4-tbl th:nth-child(1), .q-a4-tbl td:nth-child(1) { width: 22px; text-align: center; }
+  .q-a4-tbl th:nth-child(3), .q-a4-tbl td:nth-child(3) { width: 46px; }
+  .q-a4-tbl th:nth-child(4), .q-a4-tbl td:nth-child(4) { width: 48px; }
+  .q-a4-tbl th:nth-child(5), .q-a4-tbl td:nth-child(5) { width: 58px; }
+  .q-a4-total { display: flex; justify-content: space-between; font-size: 11px; font-weight: 900; border-top: 1.5px solid #064e59; margin-top: 6px; padding-top: 4px; }
+  .q-a4-foot { margin-top: 10px; display: flex; justify-content: space-between; font-size: 8.8px; color: #475569; }
+
   @media (max-width: 820px) {
     body { background: var(--bg-mob); }
     .win-titlebar, .ribbon-bar, .left-rail, .right-rail { display: none !important; }
@@ -226,6 +252,14 @@
   @media print {
     .win-titlebar, .ribbon-bar, .mob-header, .mob-period-bar, .mob-top-menu, .mobile-gw-pill-wrap, .mob-hero-title, .mob-dock, .left-rail, .right-rail, .status-footer, .login-screen, .no-print { display: none !important; }
     .workspace { grid-template-columns: 1fr; padding: 0; }
+    body.printing-quarter-a4 * { visibility: hidden !important; }
+    body.printing-quarter-a4 #quarterPrintModal,
+    body.printing-quarter-a4 #quarterPrintModal * { visibility: visible !important; }
+    body.printing-quarter-a4 #quarterPrintModal { position: fixed; inset: 0; background: #fff !important; padding: 0 !important; margin: 0 !important; display: block !important; }
+    body.printing-quarter-a4 #quarterPrintModal .modal { position: static !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; width: 105mm !important; max-width: 105mm !important; height: 148mm !important; max-height: 148mm !important; overflow: hidden !important; }
+    body.printing-quarter-a4 .no-print-modal { display: none !important; }
+    body.printing-quarter-a4 .q-a4-sheet { width: 105mm !important; max-width: 105mm !important; height: 148mm !important; min-height: 148mm !important; max-height: 148mm !important; margin: 0 !important; padding: 5mm 5mm !important; border: 1px solid #064e59 !important; border-radius: 0 !important; box-sizing: border-box !important; overflow: hidden !important; page-break-after: avoid !important; break-after: avoid !important; }
+    @page { size: A6 portrait; margin: 0; }
   }
 </style>
 </head>
@@ -273,7 +307,7 @@
     </div>
     <div class="win-right">
       <span class="pill pill-teal" id="cloudStatusBadge">Cloud: Loading...</span>
-      <span id="winClock">01-01-2027</span>
+      <span id="winClock">02-01-2027</span>
       <div class="win-avatar" onclick="logoutOtp()" title="Logout">GS</div>
     </div>
   </header>
@@ -281,13 +315,14 @@
   <div class="ribbon-bar no-print">
     <div class="ribbon-group"><span class="rib-pill" id="dayLimitInfo">Current Period: Active</span></div>
     <div class="ribbon-group">
-      <button class="rib-btn" onclick="switchTab('masters')">Masters</button>
-      <button class="rib-btn" data-tx-nav="1" onclick="switchTab('purchase')">Transactions</button>
-      <button class="rib-btn" data-tx-nav="1" onclick="switchTab('worker')">Utilities</button>
-      <button class="rib-btn active" onclick="switchTab('stock')">Display</button>
-      <button class="rib-btn" onclick="pullFromCloud(true)">Change Company</button>
-      <button class="rib-btn" onclick="logoutOtp()">Quit</button>
-      <button class="rib-btn" onclick="switchTab('masters')">F1: Help</button>
+      <button type="button" class="rib-btn" onclick="switchTab('masters')">Masters</button>
+      <button type="button" class="rib-btn" data-tx-nav="1" onclick="openRegister('pur')">Purchase Register</button>
+      <button type="button" class="rib-btn" data-tx-nav="1" onclick="openRegister('sale')">Sale Register</button>
+      <button type="button" class="rib-btn" data-tx-nav="1" onclick="openRegister('worker')">Workers Register</button>
+      <button type="button" class="rib-btn active" onclick="switchTab('stock')">Display</button>
+      <button type="button" class="rib-btn" onclick="pullFromCloud(true)">Change Company</button>
+      <button type="button" class="rib-btn" onclick="logoutOtp()">Quit</button>
+      <button type="button" class="rib-btn" onclick="switchTab('masters')">F1: Help</button>
     </div>
   </div>
 
@@ -301,7 +336,7 @@
     </div>
     <div class="mob-right">
       <button class="mob-help" onclick="switchTab('masters')">?</button>
-      <div id="mobClock">01-01-2027</div>
+      <div id="mobClock">02-01-2027</div>
       <div class="win-avatar" style="background:#0f766e;color:#fff;" onclick="logoutOtp()">GS</div>
     </div>
   </header>
@@ -310,17 +345,18 @@
     <button class="btn btn-outline btn-sm" onclick="switchTab('masters')">ⓘ F1 : Help</button>
   </div>
   <div class="mob-top-menu no-print">
-    <button class="mtop-btn" onclick="switchTab('masters')">Masters</button>
-    <button class="mtop-btn" data-tx-nav="1" onclick="switchTab('purchase')">Transactions</button>
-    <button class="mtop-btn" data-tx-nav="1" onclick="switchTab('worker')">Utilities</button>
-    <button class="mtop-btn active" onclick="switchTab('stock')">Display</button>
-    <button class="mtop-btn" onclick="pullFromCloud(true)">Change Company</button>
-    <button class="mtop-btn" onclick="logoutOtp()">Quit</button>
+    <button type="button" class="mtop-btn" onclick="switchTab('masters')">Masters</button>
+    <button type="button" class="mtop-btn" data-tx-nav="1" onclick="openRegister('pur')">Purchase Register</button>
+    <button type="button" class="mtop-btn" data-tx-nav="1" onclick="openRegister('sale')">Sale Register</button>
+    <button type="button" class="mtop-btn" data-tx-nav="1" onclick="openRegister('worker')">Workers Register</button>
+    <button type="button" class="mtop-btn active" onclick="switchTab('stock')">Display</button>
+    <button type="button" class="mtop-btn" onclick="pullFromCloud(true)">Change Company</button>
+    <button type="button" class="mtop-btn" onclick="logoutOtp()">Quit</button>
   </div>
   <div class="mobile-gw-pill-wrap no-print"><div class="mobile-gw-pill">Gateway of PaperFlow</div></div>
   <div class="mob-hero-title no-print">
     <h1>Gateway of PaperFlow</h1>
-    <small id="mobHeroDate">01-01-2027</small>
+    <small id="mobHeroDate">02-01-2027</small>
   </div>
 
   <div class="workspace">
@@ -522,20 +558,38 @@
       <div id="tab-worker" class="section">
         <div class="grid-2">
           <div class="card">
-            <div class="card-header"><h3 class="card-title">1. Issue Raw Material</h3></div>
+            <div class="card-header">
+              <h3 class="card-title" id="issFormTitle">1. Issue Raw Material</h3>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetWorkerIssueForm()">Clear</button>
+            </div>
+            <input type="hidden" id="issEditId">
             <div class="grid-2"><div class="fg"><label>Issue Date</label><input type="date" id="issDate" data-form="iss" data-order="1"></div><div class="fg"><label><span>Worker</span><span class="mini-keys"><button type="button" class="btn-f2" onclick="openPartyModal('new','issWorker')">F2</button><button type="button" class="btn-f3" onclick="openPartyModal('edit','issWorker')">F3</button><button type="button" class="btn-del" onclick="deleteSelectedParty('issWorker')">Del</button></span></label><select id="issWorker" data-form="iss" data-order="2" data-party-role="Worker" data-jump-picker="issItemSearch"></select></div></div>
             <div style="margin-top:8px;"><label style="font-size:11.5px;font-weight:700;color:var(--teal-dark);">Raw Paper (0 Stock Hidden)</label><div class="item-search-row" style="margin-top:4px;"><input type="text" id="issItemSearch" class="item-search-input" oninput="onItemSearchInput('iss', this.value)" onfocus="openCascade('iss', 1, this.value, false)"><div id="issPickerTrigger" tabindex="0" class="picker-trigger vb-focusable" onclick="openCascade('iss', 1, document.getElementById('issItemSearch').value, true)"><span id="issSelectedLabel">-- Select Raw Paper --</span></div></div><div id="issCascadeContainer"></div></div>
-            <div class="grid-2" style="margin-top:8px;align-items:end;"><div class="fg"><label>Issue Qty</label><input type="number" id="issQty" data-form="iss" data-order="3" data-submit-fn="saveWorkerIssue" step="any"></div><button type="button" class="btn btn-coral" data-tx-lock="1" onclick="guardedAction(() => saveWorkerIssue())">Issue Raw Material</button></div>
+            <div class="grid-2" style="margin-top:8px;align-items:end;"><div class="fg"><label>Issue Qty</label><input type="number" id="issQty" data-form="iss" data-order="3" data-submit-fn="saveWorkerIssue" step="any"></div><button type="button" id="issSaveBtn" class="btn btn-coral" data-tx-lock="1" onclick="guardedAction(() => saveWorkerIssue())">Issue Raw Material</button></div>
           </div>
           <div class="card">
-            <div class="card-header"><h3 class="card-title">2. Receive Finished Product</h3></div>
+            <div class="card-header">
+              <h3 class="card-title" id="recFormTitle">2. Receive Finished Product</h3>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetWorkerReceiveForm()">Clear</button>
+            </div>
+            <input type="hidden" id="recEditId">
             <div class="grid-2"><div class="fg"><label>Receive Date</label><input type="date" id="recDate" data-form="rec" data-order="1"></div><div class="fg"><label>Worker</label><select id="recWorker" data-form="rec" data-order="2" onchange="resetRecSelection()" data-jump-picker="recItemSearch"></select></div></div>
             <div style="margin-top:8px;"><label style="font-size:11.5px;font-weight:700;color:var(--teal-dark);">Issued Item</label><div class="item-search-row" style="margin-top:4px;"><input type="text" id="recItemSearch" class="item-search-input" oninput="onItemSearchInput('rec', this.value)" onfocus="openCascade('rec', 1, this.value, false)"><div id="recPickerTrigger" tabindex="0" class="picker-trigger vb-focusable" onclick="openCascade('rec', 1, document.getElementById('recItemSearch').value, true)"><span id="recSelectedLabel">-- Select Issued Item --</span></div></div><div id="recCascadeContainer"></div></div>
-            <div class="grid-3" style="margin-top:8px;align-items:end;"><div class="fg"><label>Finished Qty</label><input type="number" id="recQty" data-form="rec" data-order="3" step="any"></div><div class="fg"><label>Raw Used</label><input type="number" id="recRawUsed" data-form="rec" data-order="4" data-submit-fn="saveWorkerReceive" step="any"></div><button type="button" class="btn btn-primary" data-tx-lock="1" onclick="guardedAction(() => saveWorkerReceive())">Receive</button></div>
+            <div class="grid-3" style="margin-top:8px;align-items:end;"><div class="fg"><label>Finished Qty</label><input type="number" id="recQty" data-form="rec" data-order="3" step="any"></div><div class="fg"><label>Raw Used</label><input type="number" id="recRawUsed" data-form="rec" data-order="4" data-submit-fn="saveWorkerReceive" step="any"></div><button type="button" id="recSaveBtn" class="btn btn-primary" data-tx-lock="1" onclick="guardedAction(() => saveWorkerReceive())">Receive</button></div>
           </div>
         </div>
         <div class="card"><div class="card-header"><h3 class="card-title">Manual Worker Balance Feeding</h3></div><div class="grid-4" style="align-items:end;"><div class="fg"><label>Worker</label><select id="manWorker" data-form="manbal" data-order="1"></select></div><div class="fg"><label>Paper Item</label><select id="manItem" data-form="manbal" data-order="2"></select></div><div class="fg"><label>Manual Balance Qty *</label><input type="number" id="manBalQty" data-form="manbal" data-order="3" data-submit-fn="saveManualWorkerBalance" step="any"></div><button type="button" class="btn btn-primary" data-tx-lock="1" onclick="guardedAction(() => saveManualWorkerBalance())">Save Manual Balance</button></div></div>
         <div class="card" id="workerRegisterCard"><div class="card-header"><h3 class="card-title">3. Balance on Worker</h3></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Worker</th><th>Paper</th><th>GSM</th><th>Size</th><th>Weight</th><th class="num">Issued</th><th class="num">Used</th><th class="num">Balance</th><th>Feed</th></tr></thead><tbody id="workerBalanceBody"></tbody></table></div></div>
+        <div class="grid-2">
+          <div class="card" id="workerIssueRegisterCard">
+            <div class="card-header"><h3 class="card-title">Worker Issue Register</h3></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Worker</th><th>Paper Item</th><th class="num">Qty</th><th>Action</th></tr></thead><tbody id="workerIssueHistoryBody"></tbody></table></div>
+          </div>
+          <div class="card" id="workerReceiveRegisterCard">
+            <div class="card-header"><h3 class="card-title">Worker Receive Register</h3></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Worker</th><th>Paper Item</th><th class="num">Finished</th><th class="num">Raw Used</th><th>Action</th></tr></thead><tbody id="workerReceiveHistoryBody"></tbody></table></div>
+          </div>
+        </div>
       </div>
 
       <!-- 7. VOUCHERS -->
@@ -565,8 +619,8 @@
             <div class="fg"><label>Address</label><input type="text" id="firmAddress" placeholder="Address"></div>
             <div class="fg"><label>Mobile Number</label><input type="tel" id="firmMobile" maxlength="15" placeholder="98XXXXXXXX"></div>
             <div class="fg"><label>Start Date</label><input type="date" id="licStartDate"></div>
-            <div class="fg"><label>Software Day Limit (Days)</label><input type="number" id="licDayLimit" min="1" value="20"></div>
-            <div class="fg" style="grid-column:span 2;"><label>Provider Message</label><input type="text" id="licProviderMsg" placeholder="Day limit reached! Call Software Provider."></div>
+            <div class="fg"><label>Software Day Limit (Days)</label><input type="number" id="licDayLimit" min="1" value="15" disabled></div>
+            <div class="fg" style="grid-column:span 2;"><label>Provider Message</label><input type="text" id="licProviderMsg" placeholder="Day limit reached! Call Software Provider." disabled></div>
             <button type="button" class="btn btn-primary" onclick="saveFirmAndLicense()">Save Firm & Limit</button>
           </div>
         </div>
@@ -658,6 +712,24 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="quarterPrintModal">
+  <div class="modal" style="max-width:460px;">
+    <div class="card-header no-print-modal">
+      <h3 class="card-title">Quarter A4 Print Preview</h3>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <select id="qA4HeadingSelect" style="width:auto;padding:4px 8px;font-size:11.5px;font-weight:700;" onchange="renderQuarterA4Sheet()">
+          <option value="Sale Invoice">Sale Invoice</option>
+          <option value="Estimate">Estimate</option>
+          <option value="Challan">Challan</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="triggerQuarterA4Print()">Print</button>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('quarterPrintModal')">X</button>
+      </div>
+    </div>
+    <div id="quarterPrintSheetContainer"></div>
+  </div>
+</div>
+
 <script>
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbzwqIinhWmBoGwlfigQTGMAw__HngzBFXpgbNOkoh9G3lbBc007B_XA3eycSL7nFxUQDg/exec';
 const STORAGE_KEY = 'vmd_paperflow_db_cache_v1';
@@ -669,7 +741,7 @@ const fmtNum = (n, dec = 2) => Number(n || 0).toLocaleString('en-IN', { minimumF
 function emptyDb() {
   return {
     firm: { name: '', address: '', mobile: '' },
-    license: { startDate: todayISO(), dayLimit: 20, providerMsg: 'Day limit reached! Call Software Provider.' },
+    license: { startDate: todayISO(), dayLimit: 15, providerMsg: 'Day limit reached! Call Software Provider.' },
     units: ['Reems', 'Kg', 'Sheets'], modes: ['Credit', 'Cash', 'Bank'],
     parties: [], items: [], purchases: [], sales: [],
     workerIssues: [], workerReceives: [], manualWorkerBalances: {}, vouchers: []
@@ -730,11 +802,7 @@ function applyCloudPayload(raw, showAlert = false) {
 function pullFromCloudJsonp(showAlert = false) {
   const cbName = 'pf_cb_' + Date.now();
   const script = document.createElement('script');
-  const timer = setTimeout(() => {
-    cleanup();
-    setCloudBadge('Cloud: Disconnected', 'pill-coral');
-    if (showAlert) alert('Database se data load nahi ho saka (Access/Network check karein).');
-  }, 8000);
+  const timer = setTimeout(() => { cleanup(); setCloudBadge('Cloud: Disconnected', 'pill-coral'); if (showAlert) alert('Database se data load nahi ho saka (Access/Network check karein).'); }, 8000);
   function cleanup() { clearTimeout(timer); delete window[cbName]; script.remove(); }
   window[cbName] = function (raw) { cleanup(); applyCloudPayload(raw, showAlert); };
   script.src = `${GAS_URL}?action=load&callback=${cbName}&t=${Date.now()}`;
@@ -749,9 +817,7 @@ async function pullFromCloud(showAlert = false) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const raw = await res.json();
     applyCloudPayload(raw, showAlert);
-  } catch (e) {
-    pullFromCloudJsonp(showAlert);
-  }
+  } catch (e) { pullFromCloudJsonp(showAlert); }
 }
 
 let generatedOtp = '';
@@ -761,15 +827,8 @@ function quickDemoLogin() { completeLogin(document.getElementById('loginMobile')
 function completeLogin(mob) { localStorage.setItem(SESSION_KEY, JSON.stringify({ mobile: mob, loggedAt: Date.now() })); document.getElementById('loginScreen').style.display = 'none'; document.getElementById('pcSubText').textContent = `+91 ${mob} • Gateway of PaperFlow`; pullFromCloud(false); setTimeout(() => { const dEl = document.getElementById('purDate'); if (dEl) dEl.focus(); }, 50); }
 function logoutOtp() { localStorage.removeItem(SESSION_KEY); generatedOtp = ''; document.getElementById('loginOtpInput').value = ''; document.getElementById('demoOtpDisplay').style.display = 'none'; document.getElementById('loginScreen').style.display = 'flex'; document.getElementById('loginMobile').focus(); }
 
-function getLicenseStatus() {
-  const startStr = (db.license && db.license.startDate) || todayISO(), limitDays = Math.max(1, Number((db.license && db.license.dayLimit) || 20));
-  const remainingDays = limitDays - Math.floor((new Date(todayISO() + 'T00:00:00') - new Date(startStr + 'T00:00:00')) / 86400000);
-  return { expired: remainingDays <= 0, remainingDays, limitDays };
-}
-function showProviderLockMessage() {
-  const rawMsg = (db.license && db.license.providerMsg) || 'Day limit reached! Call Software Provider.';
-  alert(/call software provider/i.test(rawMsg) ? rawMsg : `Call Software Provider — ${rawMsg}`);
-}
+function getLicenseStatus() { const startStr = (db.license && db.license.startDate) || todayISO(), limitDays = Math.max(1, Number((db.license && db.license.dayLimit) || 15)); const remainingDays = limitDays - Math.floor((new Date(todayISO() + 'T00:00:00') - new Date(startStr + 'T00:00:00')) / 86400000); return { expired: remainingDays <= 0, remainingDays, limitDays }; }
+function showProviderLockMessage() { const rawMsg = (db.license && db.license.providerMsg) || 'Day limit reached! Call Software Provider.'; alert(/call software provider/i.test(rawMsg) ? rawMsg : `Call Software Provider — ${rawMsg}`); }
 function guardedAction(fn) { if (getLicenseStatus().expired) { showProviderLockMessage(); return; } fn(); }
 function applyLicenseLocks() {
   const st = getLicenseStatus(), infoEl = document.getElementById('dayLimitInfo'), mobPill = document.getElementById('mobPeriodPill'), bannerEl = document.getElementById('licenseBanner'), bannerText = document.getElementById('licenseBannerText'), pillEl = document.getElementById('licenseStatusPill');
@@ -788,20 +847,39 @@ function applyLicenseLocks() {
   document.querySelectorAll('[data-tx-lock="1"]').forEach(btn => { btn.disabled = st.expired; btn.classList.toggle('locked-btn', st.expired); });
   document.querySelectorAll('[data-tx-nav="1"]').forEach(el => { el.classList.toggle('locked-nav', st.expired); el.setAttribute('aria-disabled', st.expired ? 'true' : 'false'); });
 }
-document.addEventListener('click', function (e) {
-  const lockedBtn = e.target.closest('button[data-tx-lock="1"]:disabled');
-  if (lockedBtn) { e.preventDefault(); e.stopPropagation(); showProviderLockMessage(); }
-}, true);
+document.addEventListener('click', function (e) { const lockedBtn = e.target.closest('button[data-tx-lock="1"]:disabled'); if (lockedBtn) { e.preventDefault(); e.stopPropagation(); showProviderLockMessage(); } }, true);
 
 function saveFirmAndLicense() {
   db.firm = { name: (document.getElementById('firmName').value || '').trim(), address: (document.getElementById('firmAddress').value || '').trim(), mobile: (document.getElementById('firmMobile').value || '').trim() };
-  db.license = { startDate: document.getElementById('licStartDate').value || todayISO(), dayLimit: Math.max(1, Number(document.getElementById('licDayLimit').value || 20)), providerMsg: (document.getElementById('licProviderMsg').value || '').trim() || 'Day limit reached! Call Software Provider.' };
+  db.license = {
+    startDate: document.getElementById('licStartDate').value || (db.license && db.license.startDate) || todayISO(),
+    dayLimit: Math.max(1, Number((db.license && db.license.dayLimit) || 15)),
+    providerMsg: (db.license && db.license.providerMsg) || 'Day limit reached! Call Software Provider.'
+  };
   saveDB(true); refreshAllViews(); alert('Firm Detail & Software Day Limit saved!');
 }
 
 const drafts = { pur: [], sale: [] }, selectedVariants = { pur: null, sale: null, iss: null, rec: null };
-let activeCascade = null, stockDrill = { item: null, gsm: null, size: null }, activeTab = 'dash', isSyncingCalc = false;
+let activeCascade = null, stockDrill = { item: null, gsm: null, size: null }, activeTab = 'dash', isSyncingCalc = false, currentPrintSaleId = null;
 const TAB_DATE_FOCUS = { purchase: 'purDate', sale: 'saleDate', worker: 'issDate' };
+
+function openQuarterA4Print(saleId) { currentPrintSaleId = saleId; document.getElementById('qA4HeadingSelect').value = 'Sale Invoice'; renderQuarterA4Sheet(); document.getElementById('quarterPrintModal').classList.add('open'); }
+function renderQuarterA4Sheet() {
+  const s = db.sales.find(x => x.id === currentPrintSaleId); if (!s) return;
+  const pt = db.parties.find(p => p.id === s.partyId), f = db.firm || {}, heading = document.getElementById('qA4HeadingSelect').value || 'Sale Invoice';
+  const rowsHtml = (s.lines || []).map((l, i) => `<tr><td>${i + 1}</td><td><b>${l.name}</b><br><span style="font-size:8.5px;color:#64748b;">${l.gsm} GSM • ${l.size} • ${l.weight}</span></td><td class="num">${l.qty} ${l.unit || ''}</td><td class="num">${fmtNum(l.rate, 2)}</td><td class="num"><b>${fmtNum(l.amount, 2)}</b></td></tr>`).join('');
+  document.getElementById('quarterPrintSheetContainer').innerHTML = `<div class="q-a4-sheet"><div class="q-a4-top"><div><div class="q-a4-firm">${f.name || 'PaperFlow - Paper Trading'}</div><div class="q-a4-sub">${f.address || ''}${f.mobile ? ' • Mob: ' + f.mobile : ''}</div></div><div class="q-a4-badge">${heading}</div></div><div class="q-a4-meta"><div><b>Party:</b> ${pt ? pt.name : '-'}</div><div><b>No:</b> ${s.billNo} | <b>Date:</b> ${fmtDate(s.date)}</div></div><div class="q-a4-meta" style="margin-top:-2px;"><div><b>Mode:</b> ${s.payMode || '-'}</div><div><b>Format:</b> Quarter A4</div></div><table class="q-a4-tbl"><thead><tr><th>#</th><th>Item</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amt</th></tr></thead><tbody>${rowsHtml}</tbody></table><div class="q-a4-total"><span>Total</span><span>₹ ${fmtNum(s.total, 2)}</span></div><div class="q-a4-foot"><span>Receiver Sign</span><span>For ${f.name || 'PaperFlow'}</span></div></div>`;
+}
+function triggerQuarterA4Print() {
+  document.body.classList.add('printing-quarter-a4');
+  const cleanup = () => {
+    document.body.classList.remove('printing-quarter-a4');
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  window.print();
+  setTimeout(cleanup, 1200);
+}
 
 function getNextSaleInvoiceNo() { let maxNum = 0; db.sales.forEach(s => { const m = String(s.billNo || '').match(/(\d+)$/); if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10)); }); return `SAL-${maxNum + 1}`; }
 function syncAutoInvoiceNo(force = false) { const editId = document.getElementById('saleEditId').value; if (editId && !force) return; const el = document.getElementById('saleBillNo'); if (el && (force || !el.value.trim())) el.value = getNextSaleInvoiceNo(); }
@@ -819,7 +897,7 @@ function removeAllRecords() {
   const typed = prompt(`Type SURE to delete ALL transaction records (${count} entries):`);
   if (typed !== 'SURE') return alert('Cancelled. You must type SURE.');
   db.purchases = []; db.sales = []; db.workerIssues = []; db.workerReceives = []; db.manualWorkerBalances = {}; db.vouchers = [];
-  resetBillForm('pur', true); resetBillForm('sale', true); resetVoucherForm(true); saveDB(); refreshAllViews(); alert('All records deleted.');
+  resetBillForm('pur', true); resetBillForm('sale', true); resetWorkerIssueForm(true); resetWorkerReceiveForm(true); resetVoucherForm(true); saveDB(); refreshAllViews(); alert('All records deleted.');
 }
 
 function partyHasEntries(id) { return db.purchases.some(p => p.partyId === id) || db.sales.some(s => s.partyId === id) || db.workerIssues.some(w => w.workerId === id) || db.workerReceives.some(w => w.workerId === id) || db.vouchers.some(v => v.partyId === id); }
@@ -861,7 +939,34 @@ function switchTab(tab) {
   focusTabDate(tab);
 }
 
-function openRegister(type) { if (type === 'pur') { switchTab('purchase'); document.getElementById('purRegisterCard').scrollIntoView({ behavior: 'smooth' }); } else if (type === 'sale') { switchTab('sale'); document.getElementById('saleRegisterCard').scrollIntoView({ behavior: 'smooth' }); } else if (type === 'vch') { switchTab('voucher'); document.getElementById('vchRegisterCard').scrollIntoView({ behavior: 'smooth' }); } else if (type === 'worker') { switchTab('worker'); document.getElementById('workerRegisterCard').scrollIntoView({ behavior: 'smooth' }); } else switchTab('stock'); }
+function openRegister(type) {
+  if ((type === 'pur' || type === 'sale' || type === 'worker') && getLicenseStatus().expired) { showProviderLockMessage(); return; }
+  const map = {
+    pur: { tab: 'purchase', cardId: 'purRegisterCard' },
+    sale: { tab: 'sale', cardId: 'saleRegisterCard' },
+    worker: { tab: 'worker', cardId: 'workerRegisterCard' },
+    vch: { tab: 'voucher', cardId: 'vchRegisterCard' }
+  };
+  const cfg = map[type];
+  if (!cfg) { switchTab('stock'); return; }
+  activeTab = cfg.tab;
+  const labels = { dash: 'Dashboard', purchase: 'Purchase', sale: 'Sale', stock: 'Stock', ledger: 'Ledger', worker: 'Workers', voucher: 'Reports / Vch', masters: 'Settings / Masters' };
+  document.getElementById('footTabName').textContent = labels[cfg.tab] || 'Dashboard';
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.gw-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.mob-dock button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + cfg.tab).classList.add('active');
+  const gb = document.querySelector(`.gw-btn[data-tab="${cfg.tab}"]`); if (gb) gb.classList.add('active');
+  const dbBtn = document.querySelector(`.mob-dock button[data-dtab="${cfg.tab}"]`); if (dbBtn) dbBtn.classList.add('active');
+  refreshAllViews();
+  const card = document.getElementById(cfg.cardId);
+  if (card) {
+    card.setAttribute('tabindex', '-1');
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => card.focus({ preventScroll: true }), 60);
+  }
+}
+
 function populateSelects() { const activeParties = db.parties.filter(p => p.active !== false); const fill = (id, list) => { const el = document.getElementById(id); if (!el) return; const prev = el.value, finalList = prev && !list.some(p => p.id === prev) ? db.parties.filter(p => p.id === prev).concat(list) : list; el.innerHTML = finalList.map(p => `<option value="${p.id}">${p.name} (${p.type})${p.active === false ? ' [DEACTIVE]' : ''}</option>`).join(''); if (finalList.some(p => p.id === prev)) el.value = prev; }; fill('purParty', activeParties.filter(p => p.type !== 'Worker')); fill('saleParty', activeParties.filter(p => p.type !== 'Worker')); fill('issWorker', activeParties.filter(p => p.type === 'Worker')); fill('recWorker', activeParties.filter(p => p.type === 'Worker')); fill('manWorker', activeParties.filter(p => p.type === 'Worker')); fill('vchParty', activeParties); fill('ledPartySelect', db.parties); const manItemEl = document.getElementById('manItem'); if (manItemEl) { const prevI = manItemEl.value; manItemEl.innerHTML = db.items.map(it => `<option value="${it.id}">${it.name} — ${it.gsm} GSM • ${it.size} • ${it.weight}</option>`).join(''); if (db.items.some(i => i.id === prevI)) manItemEl.value = prevI; } populateUnitAndModeSelects(); }
 function togglePartyActive(partyId) { const p = db.parties.find(x => x.id === partyId); if (!p) return; p.active = p.active === false ? true : false; saveDB(); refreshAllViews(); }
 function resetRecSelection() { selectedVariants.rec = null; const sEl = document.getElementById('recItemSearch'); if (sEl) sEl.value = ''; document.getElementById('recSelectedLabel').textContent = '-- Select Issued Item --'; if (activeCascade && activeCascade.ctx === 'rec') { document.getElementById('recCascadeContainer').innerHTML = ''; activeCascade = null; } }
@@ -905,8 +1010,14 @@ function editSavedBill(type, billId) { if (getLicenseStatus().expired) { showPro
 function deleteSavedBill(type, billId) { const list = type === 'pur' ? db.purchases : db.sales, rec = list.find(x => x.id === billId); if (!rec || !confirm(`Delete "${rec.billNo}"?`)) return; if (type === 'pur') db.purchases = db.purchases.filter(x => x.id !== billId); else db.sales = db.sales.filter(x => x.id !== billId); if (document.getElementById(type + 'EditId').value === billId) resetBillForm(type, true); saveDB(); refreshAllViews(); }
 function saveBill(type) { if (!drafts[type].length) return alert('Add at least one item!'); const dateEl = document.getElementById(type + 'Date'), billNoEl = document.getElementById(type + 'BillNo'), editId = document.getElementById(type + 'EditId').value, date = dateEl.value || todayISO(), billNo = billNoEl.value.trim(), partyId = document.getElementById(type + 'Party').value, payMode = document.getElementById(type + 'PayMode').value; if (!billNo || !partyId) return alert('Bill No & Party required!'); const total = Number(drafts[type].reduce((s, l) => s + Number(l.amount), 0).toFixed(4)), rec = { id: editId || (type.toUpperCase() + Date.now()), date, billNo, partyId, payMode, lines: [...drafts[type]], total }; if (type === 'pur') { const idx = db.purchases.findIndex(x => x.id === editId); if (idx > -1) db.purchases[idx] = rec; else db.purchases.unshift(rec); } else { const idx = db.sales.findIndex(x => x.id === editId); if (idx > -1) db.sales[idx] = rec; else db.sales.unshift(rec); } resetBillForm(type, true); saveDB(); refreshAllViews(); alert(`${billNo} saved!`); }
 
-function saveWorkerIssue() { const v = selectedVariants.iss, wId = document.getElementById('issWorker').value, date = document.getElementById('issDate').value || todayISO(), qty = Number(document.getElementById('issQty').value); if (!v || !wId || qty <= 0) return alert('Select worker, item, qty!'); const k = `${wId}__${v.id}`; if (Object.prototype.hasOwnProperty.call(db.manualWorkerBalances, k)) db.manualWorkerBalances[k] = Number(db.manualWorkerBalances[k]) + qty; db.workerIssues.unshift({ id: 'WI' + Date.now(), date, workerId: wId, itemId: v.id, qty }); document.getElementById('issQty').value = ''; saveDB(); refreshAllViews(); }
-function saveWorkerReceive() { const v = selectedVariants.rec, wId = document.getElementById('recWorker').value, date = document.getElementById('recDate').value || todayISO(), qty = Number(document.getElementById('recQty').value), rawUsed = Number(document.getElementById('recRawUsed').value || qty); if (!v || !wId || qty <= 0) return alert('Select worker, item, qty!'); const k = `${wId}__${v.id}`; if (Object.prototype.hasOwnProperty.call(db.manualWorkerBalances, k)) db.manualWorkerBalances[k] = Number(db.manualWorkerBalances[k]) - rawUsed; db.workerReceives.unshift({ id: 'WR' + Date.now(), date, workerId: wId, itemId: v.id, qty, rawUsed }); document.getElementById('recQty').value = ''; document.getElementById('recRawUsed').value = ''; resetRecSelection(); saveDB(); refreshAllViews(); }
+function resetWorkerIssueForm(keepDate = false) { document.getElementById('issEditId').value = ''; document.getElementById('issFormTitle').textContent = '1. Issue Raw Material'; document.getElementById('issSaveBtn').textContent = 'Issue Raw Material'; if (!keepDate) document.getElementById('issDate').value = todayISO(); document.getElementById('issQty').value = ''; selectedVariants.iss = null; document.getElementById('issSelectedLabel').textContent = '-- Select Raw Paper --'; }
+function resetWorkerReceiveForm(keepDate = false) { document.getElementById('recEditId').value = ''; document.getElementById('recFormTitle').textContent = '2. Receive Finished Product'; document.getElementById('recSaveBtn').textContent = 'Receive'; if (!keepDate) document.getElementById('recDate').value = todayISO(); document.getElementById('recQty').value = ''; document.getElementById('recRawUsed').value = ''; resetRecSelection(); }
+function editWorkerIssue(id) { const rec = db.workerIssues.find(x => x.id === id); if (!rec) return; switchTab('worker'); document.getElementById('issEditId').value = rec.id; document.getElementById('issFormTitle').textContent = '1. Modify Issue Entry'; document.getElementById('issSaveBtn').textContent = 'Update Issue'; document.getElementById('issDate').value = rec.date; document.getElementById('issWorker').value = rec.workerId; document.getElementById('issQty').value = rec.qty; const it = db.items.find(x => x.id === rec.itemId); if (it) { selectedVariants.iss = it; document.getElementById('issSelectedLabel').textContent = `${it.name} | ${it.gsm} GSM | ${it.size} | ${it.weight}`; } document.getElementById('issQty').focus(); }
+function deleteWorkerIssue(id) { if (!confirm('Delete this Worker Issue entry?')) return; db.workerIssues = db.workerIssues.filter(x => x.id !== id); if (document.getElementById('issEditId').value === id) resetWorkerIssueForm(true); saveDB(); refreshAllViews(); }
+function editWorkerReceive(id) { const rec = db.workerReceives.find(x => x.id === id); if (!rec) return; switchTab('worker'); document.getElementById('recEditId').value = rec.id; document.getElementById('recFormTitle').textContent = '2. Modify Receive Entry'; document.getElementById('recSaveBtn').textContent = 'Update Receive'; document.getElementById('recDate').value = rec.date; document.getElementById('recWorker').value = rec.workerId; document.getElementById('recQty').value = rec.qty; document.getElementById('recRawUsed').value = rec.rawUsed || rec.qty; const it = db.items.find(x => x.id === rec.itemId); if (it) { selectedVariants.rec = it; document.getElementById('recSelectedLabel').textContent = `${it.name} | ${it.gsm} GSM | ${it.size} | ${it.weight}`; } document.getElementById('recQty').focus(); }
+function deleteWorkerReceive(id) { if (!confirm('Delete this Worker Receive entry?')) return; db.workerReceives = db.workerReceives.filter(x => x.id !== id); if (document.getElementById('recEditId').value === id) resetWorkerReceiveForm(true); saveDB(); refreshAllViews(); }
+function saveWorkerIssue() { const v = selectedVariants.iss, wId = document.getElementById('issWorker').value, date = document.getElementById('issDate').value || todayISO(), qty = Number(document.getElementById('issQty').value), editId = document.getElementById('issEditId').value; if (!v || !wId || qty <= 0) return alert('Select worker, item, qty!'); if (editId) { const idx = db.workerIssues.findIndex(x => x.id === editId); if (idx > -1) db.workerIssues[idx] = { id: editId, date, workerId: wId, itemId: v.id, qty }; resetWorkerIssueForm(true); } else { const k = `${wId}__${v.id}`; if (Object.prototype.hasOwnProperty.call(db.manualWorkerBalances, k)) db.manualWorkerBalances[k] = Number(db.manualWorkerBalances[k]) + qty; db.workerIssues.unshift({ id: 'WI' + Date.now(), date, workerId: wId, itemId: v.id, qty }); document.getElementById('issQty').value = ''; } saveDB(); refreshAllViews(); }
+function saveWorkerReceive() { const v = selectedVariants.rec, wId = document.getElementById('recWorker').value, date = document.getElementById('recDate').value || todayISO(), qty = Number(document.getElementById('recQty').value), rawUsed = Number(document.getElementById('recRawUsed').value || qty), editId = document.getElementById('recEditId').value; if (!v || !wId || qty <= 0) return alert('Select worker, item, qty!'); if (editId) { const idx = db.workerReceives.findIndex(x => x.id === editId); if (idx > -1) db.workerReceives[idx] = { id: editId, date, workerId: wId, itemId: v.id, qty, rawUsed }; resetWorkerReceiveForm(true); } else { const k = `${wId}__${v.id}`; if (Object.prototype.hasOwnProperty.call(db.manualWorkerBalances, k)) db.manualWorkerBalances[k] = Number(db.manualWorkerBalances[k]) - rawUsed; db.workerReceives.unshift({ id: 'WR' + Date.now(), date, workerId: wId, itemId: v.id, qty, rawUsed }); resetWorkerReceiveForm(true); } saveDB(); refreshAllViews(); }
 function saveManualWorkerBalance() { const wId = document.getElementById('manWorker').value, itemId = document.getElementById('manItem').value, bal = Number(document.getElementById('manBalQty').value); if (!wId || !itemId || isNaN(bal)) return alert('Enter balance!'); const k = `${wId}__${itemId}`; db.manualWorkerBalances[k] = bal; if (!db.workerIssues.some(w => w.workerId === wId && w.itemId === itemId)) db.workerIssues.unshift({ id: 'WI' + Date.now(), date: todayISO(), workerId: wId, itemId, qty: 0 }); document.getElementById('manBalQty').value = ''; saveDB(); refreshAllViews(); }
 function editManualBalancePrompt(wId, itemId, currentBal) { const val = prompt('New balance:', currentBal); if (val === null) return; const num = Number(val); if (isNaN(num)) return; db.manualWorkerBalances[`${wId}__${itemId}`] = num; saveDB(); refreshAllViews(); }
 function resetVoucherForm(keepDate = false) { document.getElementById('vchEditId').value = ''; document.getElementById('vchFormTitle').textContent = 'Payment / Receipt / Contra Voucher'; if (!keepDate) document.getElementById('vchDate').value = todayISO(); document.getElementById('vchAmount').value = ''; document.getElementById('vchNote').value = ''; }
@@ -962,8 +1073,10 @@ function refreshAllViews() {
     document.getElementById('firmAddress').value = f.address || '';
     document.getElementById('firmMobile').value = f.mobile || '';
     document.getElementById('licStartDate').value = db.license.startDate || todayISO();
-    document.getElementById('licDayLimit').value = db.license.dayLimit || 20;
-    document.getElementById('licProviderMsg').value = db.license.providerMsg || '';
+    const licDayEl = document.getElementById('licDayLimit');
+    const licMsgEl = document.getElementById('licProviderMsg');
+    if (licDayEl) { licDayEl.value = db.license.dayLimit || 15; licDayEl.disabled = true; }
+    if (licMsgEl) { licMsgEl.value = db.license.providerMsg || 'Day limit reached! Call Software Provider.'; licMsgEl.disabled = true; }
   }
   document.querySelectorAll('.company-meta').forEach(box => { const b = box.querySelector('b'); if (b) b.textContent = f.name || 'PaperFlow - Paper Trading'; });
   ['pcFirmAddress', 'mFirmAddress'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = f.address || 'Cloud DB Synced'; });
@@ -1007,8 +1120,10 @@ function refreshAllViews() {
   document.getElementById('dashBillsBody').innerHTML = bills.map(b => { const p = db.parties.find(x => x.id === b.partyId); return `<tr><td>${fmtDate(b.date)}</td><td><span class="pill ${b.bType === 'SALE' ? 'pill-green' : 'pill-teal'}">${b.bType}</span></td><td>${b.billNo}</td><td>${p ? p.name : '-'}</td><td class="num"><b>${fmtNum(b.total)}</b></td></tr>`; }).join('') || '<tr><td colspan="5" style="text-align:center;">No bills.</td></tr>';
 
   document.getElementById('purHistoryBody').innerHTML = db.purchases.map(p => { const pt = db.parties.find(x => x.id === p.partyId); return `<tr><td>${fmtDate(p.date)}</td><td><b>${p.billNo}</b></td><td>${pt ? pt.name : '-'}</td><td>${p.payMode}</td><td class="num">${p.lines.length}</td><td class="num"><b>${fmtNum(p.total, 4)}</b></td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="editSavedBill('pur','${p.id}')">Modify</button> <button class="btn btn-danger btn-sm" onclick="deleteSavedBill('pur','${p.id}')">Del</button></td></tr>`; }).join('') || '<tr><td colspan="7" style="text-align:center;">No records.</td></tr>';
-  document.getElementById('saleHistoryBody').innerHTML = db.sales.map(s => { const pt = db.parties.find(x => x.id === s.partyId); return `<tr><td>${fmtDate(s.date)}</td><td><b>${s.billNo}</b></td><td>${pt ? pt.name : '-'}</td><td>${s.payMode}</td><td class="num">${s.lines.length}</td><td class="num"><b>${fmtNum(s.total, 4)}</b></td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="editSavedBill('sale','${s.id}')">Modify</button> <button class="btn btn-danger btn-sm" onclick="deleteSavedBill('sale','${s.id}')">Del</button></td></tr>`; }).join('') || '<tr><td colspan="7" style="text-align:center;">No records.</td></tr>';
+  document.getElementById('saleHistoryBody').innerHTML = db.sales.map(s => { const pt = db.parties.find(x => x.id === s.partyId); return `<tr><td>${fmtDate(s.date)}</td><td><b>${s.billNo}</b></td><td>${pt ? pt.name : '-'}</td><td>${s.payMode}</td><td class="num">${s.lines.length}</td><td class="num"><b>${fmtNum(s.total, 4)}</b></td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="openQuarterA4Print('${s.id}')">1/4 A4</button> <button class="btn btn-outline btn-sm" onclick="editSavedBill('sale','${s.id}')">Modify</button> <button class="btn btn-danger btn-sm" onclick="deleteSavedBill('sale','${s.id}')">Del</button></td></tr>`; }).join('') || '<tr><td colspan="7" style="text-align:center;">No records.</td></tr>';
   document.getElementById('workerBalanceBody').innerHTML = getWorkerBalances().map(w => { const p = db.parties.find(x => x.id === w.workerId), it = db.items.find(x => x.id === w.itemId); return `<tr><td><b>${p ? p.name : '-'}</b></td><td>${it ? it.name : '-'}</td><td>${it ? it.gsm : '-'}</td><td>${it ? it.size : '-'}</td><td>${it ? it.weight : '-'}</td><td class="num">${w.issued}</td><td class="num">${w.used}</td><td class="num" style="background:#fef9c3;"><b>${w.balance}</b> ${w.isManual ? '<span class="pill pill-coral">Manual</span>' : ''}</td><td><button class="btn btn-outline btn-sm" onclick="editManualBalancePrompt('${w.workerId}','${w.itemId}',${w.balance})">Edit</button></td></tr>`; }).join('') || '<tr><td colspan="9" style="text-align:center;">No worker balances.</td></tr>';
+  document.getElementById('workerIssueHistoryBody').innerHTML = db.workerIssues.map(w => { const p = db.parties.find(x => x.id === w.workerId), it = db.items.find(x => x.id === w.itemId); return `<tr><td>${fmtDate(w.date)}</td><td>${p ? p.name : '-'}</td><td>${it ? `${it.name} (${it.gsm} GSM, ${it.size}, ${it.weight})` : '-'}</td><td class="num"><b>${w.qty}</b></td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="editWorkerIssue('${w.id}')">Modify</button> <button class="btn btn-danger btn-sm" onclick="deleteWorkerIssue('${w.id}')">Del</button></td></tr>`; }).join('') || '<tr><td colspan="5" style="text-align:center;">No issue entries.</td></tr>';
+  document.getElementById('workerReceiveHistoryBody').innerHTML = db.workerReceives.map(w => { const p = db.parties.find(x => x.id === w.workerId), it = db.items.find(x => x.id === w.itemId); return `<tr><td>${fmtDate(w.date)}</td><td>${p ? p.name : '-'}</td><td>${it ? `${it.name} (${it.gsm} GSM, ${it.size}, ${it.weight})` : '-'}</td><td class="num"><b>${w.qty}</b></td><td class="num">${w.rawUsed || w.qty}</td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="editWorkerReceive('${w.id}')">Modify</button> <button class="btn btn-danger btn-sm" onclick="deleteWorkerReceive('${w.id}')">Del</button></td></tr>`; }).join('') || '<tr><td colspan="6" style="text-align:center;">No receive entries.</td></tr>';
   document.getElementById('vchTableBody').innerHTML = db.vouchers.map(v => { const p = db.parties.find(x => x.id === v.partyId); return `<tr><td>${fmtDate(v.date)}</td><td><span class="pill ${v.type === 'Receipt' ? 'pill-green' : 'pill-coral'}">${v.type}</span></td><td>${p ? p.name : '-'}</td><td>${v.mode}</td><td class="num"><b>${fmtNum(v.amount)}</b></td><td>${v.note || '-'}</td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="editVoucher('${v.id}')">Modify</button> <button class="btn btn-danger btn-sm" onclick="deleteVoucher('${v.id}')">Del</button></td></tr>`; }).join('') || '<tr><td colspan="7" style="text-align:center;">No vouchers.</td></tr>';
   document.getElementById('masterItemsBody').innerHTML = db.items.map(it => `<tr><td>${it.name}</td><td>${it.gsm}</td><td>${it.size}</td><td>${it.weight}</td><td class="num">${fmtNum(it.purRate)}</td><td class="num">${fmtNum(it.saleRate)}</td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="openItemModal('edit','${it.id}')">F3</button> <button class="btn btn-danger btn-sm" onclick="deleteItemById('${it.id}')">Del</button></td></tr>`).join('') || '<tr><td colspan="7" style="text-align:center;">No items.</td></tr>';
   document.getElementById('masterPartiesBody').innerHTML = db.parties.map(p => { const isAct = p.active !== false; return `<tr><td><b>${p.name}</b><br><small style="color:var(--muted);">${p.type} • ${p.city || '-'}</small></td><td>${p.type}</td><td><span class="pill ${isAct ? 'pill-green' : 'pill-gray'}">${isAct ? 'Active' : 'Deactive'}</span></td><td class="num">${fmtNum(p.opBal)}</td><td style="white-space:nowrap;"><button class="btn btn-outline btn-sm" onclick="togglePartyActive('${p.id}')">${isAct ? 'Deactive' : 'Active'}</button> <button class="btn btn-outline btn-sm" onclick="openPartyModal('edit','${p.id}')">F3</button> <button class="btn btn-danger btn-sm" onclick="deletePartyById('${p.id}')">Del</button></td></tr>`; }).join('') || '<tr><td colspan="5" style="text-align:center;">No parties.</td></tr>';
